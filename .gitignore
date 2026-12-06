@@ -5,3 +5,7 @@ node_modules/
 *.log
 test-results/
 playwright-report/
+
+previews/ending-movie/maou-ending-preview.html
+previews/ending-movie/player.html
+previews/ending-movie/stills/

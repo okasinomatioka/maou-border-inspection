@@ -78,3 +78,9 @@ node --test tests/events.test.mjs
 ## 試作上の調整項目
 
 入国直後の城内勇者数は表示される。推理の難易度を上げる場合は翌朝まで秘匿する設計に変更可能。シナリオと敵の配置は固定、夜の判定はゲームごとのシードで変化。リロードしても同じ保存時点から同じ判定結果になる。
+
+## エンディングムービー試作
+
+[「暁の門番」を再生](https://okasinomatioka.github.io/maou-border-inspection/ending-preview/) — 約48秒、字幕・BGM付き。通常の動画プレーヤーで再生できるH.264/AAC MP4とVP9/Opus WebMを用意し、対応形式を自動選択する。ゲーム本編への自動挿入は行わず、専用ページで確認する。
+
+編集元は `previews/ending-movie/`。`build.mjs` でプレビューを生成し、同ディレクトリをローカルの4174番ポートで配信して `record.mjs` で録画、PyAVの入ったPython環境から `transcode.py 入力.webm dist/ending-preview/ending.mp4` でMP4とシーク可能なWebMへ変換する。公開ページの確認は `node tests/ending-video-browser.mjs`（ローカル検証用サーバーを自動起動）。`VIDEO_PREVIEW_URL` で公開URLも検証できる。

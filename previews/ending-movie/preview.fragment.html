@@ -1,0 +1,29 @@
+<div id="maou-ending-film" aria-label="エンディングムービー試作・暁の門番">
+  <div class="film-stage"><canvas width="1280" height="720" role="img" aria-label="魔王城の夜明け、城を訪れる魔物たち、魔王の言葉を描く48秒のエンディングムービー"></canvas></div>
+  <div class="film-controls">
+    <button type="button" data-film="play" disabled>準備中…</button>
+    <button type="button" data-film="restart" aria-label="最初から再生">最初から</button>
+    <label class="film-seek"><span class="film-sr">再生位置</span><input type="range" min="0" max="48" step="0.1" value="0" aria-label="再生位置"></label>
+    <output class="film-time">0:00 / 0:48</output>
+    <button type="button" data-film="sound" aria-pressed="false">BGM オン</button>
+  </div>
+  <p class="film-status" role="status" aria-live="polite"></p>
+</div>
+<style>
+#maou-ending-film{font-family:"Noto Sans JP","Yu Gothic",sans-serif;color:#eee5d3;width:100%;background:transparent}
+#maou-ending-film .film-stage{width:100%;aspect-ratio:16/9;background:#0a0c14;overflow:hidden}
+#maou-ending-film canvas{display:block;width:100%;height:100%}
+#maou-ending-film .film-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#151923;padding:12px}
+#maou-ending-film button{border:1px solid #776548;border-radius:4px;padding:9px 13px;background:#27232a;color:#ebd19d;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+#maou-ending-film button[data-film="play"]{background:#d3b577;color:#171923;border-color:#d3b577;min-width:100px}
+#maou-ending-film button:disabled{opacity:.5;cursor:default}
+#maou-ending-film button:focus-visible,#maou-ending-film input:focus-visible{outline:2px solid #f0cd7f;outline-offset:3px}
+#maou-ending-film .film-seek{flex:1;min-width:110px;display:flex;align-items:center}
+#maou-ending-film input{accent-color:#d3b577;width:100%;cursor:pointer;min-height:32px}
+#maou-ending-film .film-time{font-size:12px;font-variant-numeric:tabular-nums;color:#d3c9b6;white-space:nowrap}
+#maou-ending-film .film-status{font-size:13px;line-height:1.7;margin:0;background:#151923;padding:0 12px;color:#d7cebd}
+#maou-ending-film .film-status:empty{display:none}
+#maou-ending-film .film-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:520px){#maou-ending-film .film-controls{gap:8px}#maou-ending-film .film-seek{order:4;flex-basis:100%}#maou-ending-film button{min-height:44px;padding:8px 10px;font-size:12px}#maou-ending-film .film-time{margin-left:auto}}
+</style>
+<!-- MOVIE_SCRIPT -->
