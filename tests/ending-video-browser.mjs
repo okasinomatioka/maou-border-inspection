@@ -1,22 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import http from 'node:http';
-import fs from 'node:fs';
-import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-const dist=fileURLToPath(new URL('../dist/',import.meta.url));
-let server=null,previewURL=process.env.VIDEO_PREVIEW_URL;
-if(!previewURL){
- server=http.createServer((req,res)=>{try{
-  let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(pathname.endsWith('/'))pathname+='index.html';
-  const file=path.resolve(dist,'.'+pathname);if(!file.startsWith(dist))throw Error('Invalid path');
-  const size=fs.statSync(file).size,headers={'Content-Type':({'.mp4':'video/mp4','.webm':'video/webm','.html':'text/html','.png':'image/png','.svg':'image/svg+xml'}[path.extname(file)]||'application/octet-stream'),'Accept-Ranges':'bytes'};
-  const range=/bytes=(\d+)-(\d*)/.exec(req.headers.range||'');let start=0,end=size-1,status=200;
-  if(range){start=Number(range[1]);end=Math.min(end,range[2]?Number(range[2]):end);if(start>=size){res.writeHead(416).end();return;}status=206;headers['Content-Range']=`bytes ${start}-${end}/${size}`;}
-  headers['Content-Length']=end-start+1;res.writeHead(status,headers);fs.createReadStream(file,{start,end}).pipe(res);
- }catch{res.writeHead(404).end();}});
- await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));previewURL=`http://127.0.0.1:${server.address().port}/ending-preview/`;
-}
+import {startStaticServer} from './static-server.mjs';
+const server=process.env.VIDEO_PREVIEW_URL?null:await startStaticServer(),previewURL=process.env.VIDEO_PREVIEW_URL||server.url+'ending-preview/';
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));

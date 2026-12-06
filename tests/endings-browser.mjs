@@ -9,6 +9,7 @@ try{
  await page.evaluate(s=>localStorage.setItem('maou-border-v1',JSON.stringify(s)),s);
  await page.reload();await page.locator('[data-action="continue"]').click();
  await page.locator('[data-action="night"]').first().click();await page.locator('[data-action="end-night"]').click();
+ assert.equal(await page.locator('.clear-movie-video').count(),1);await page.locator('[data-movie="skip"]').click();
  assert.match(await page.locator('.report h1').innerText(),/守り抜いた/);
  const completed=await page.evaluate(()=>JSON.parse(localStorage.getItem('maou-border-v1')));
  assert.equal(completed.ending,undefined);

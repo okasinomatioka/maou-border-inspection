@@ -8,7 +8,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1050}}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('maou-border-v1')));
 async function resume(s){await page.evaluate(s=>localStorage.setItem('maou-border-v1',JSON.stringify(s)),s);await page.reload();await page.locator('[data-action="continue"]').click();}
-async function night(){await page.locator('[data-action="night"]').first().click();await page.locator('[data-action="end-night"]').click();}
+async function night(){await page.locator('[data-action="night"]').first().click();await page.locator('[data-action="end-night"]').click();if(await page.locator('[data-movie="skip"]').count())await page.locator('[data-movie="skip"]').click();}
 try{
  await page.goto('http://127.0.0.1:4173');await page.locator('[data-action="new"]').click();
  assert.match(await page.locator('#modal').innerText(),/新しい門番へ/);

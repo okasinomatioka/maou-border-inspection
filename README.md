@@ -33,6 +33,8 @@ http://localhost:4173 を開く。ES modulesを使うため、HTMLの直接ダ�
 
 ## 内容
 
+- v1.7：第8日の夜を生き残った場合、約48秒のクリアムービーを自動再生してから結果画面へ進む。途中の日・敗北時には再生しない。動画中は通常BGMを停止し、音量・ミュート設定を引き継ぐ。スキップ、途中保存・再開、再生不可時の結果表示に対応。視聴・スキップ済みの記録では繰り返し自動再生しない。
+
 - v1.6：全8日に専用の日替わり事件と2通りの対応を追加。朝の通達または「本日の事件」欄から、その日の夜までに一度だけ選択できる。未選択なら1つ目の対応を自動実行。
 - 着任支援、補給路の崩落、野戦病院、隔離者の救出予告、避難民の炊き出し、鍛冶場の修理、夜襲、最後の烽火。必要な物資は選択時に消費し、夜は裏口侵入→事件の結果→通常の戦闘・夜食→魔王の生存判定の順に解決。兵力の回復は100まで。
 - 病院・鍛冶場・最終日の協力者は、その夜に城内にいる味方を参照。過去に通した人物も助けになる。隔離中・追放済みの人物や、職業を偽った勇者は助けにならない。夜の報告に結果と実際の物資増減を表示。
@@ -71,6 +73,7 @@ node --test tests/endings.test.mjs
 node --test tests/music.test.mjs
 node --test tests/security.test.mjs
 node --test tests/events.test.mjs
+node --test tests/clear-movie.test.mjs
 ```
 
 `dist/engine.mjs` にルールとステージ生成、`app.js` にUI、`art.js` にアニメーション立ち絵と城のSVGを収録。画像はすべて同梱のベクター描画。日本語Webフォントを取得できない場合は端末の明朝・ゴシックにフォールバック。
@@ -81,6 +84,6 @@ node --test tests/events.test.mjs
 
 ## エンディングムービー試作
 
-[「暁の門番」を再生](https://okasinomatioka.github.io/maou-border-inspection/ending-preview/) — 約48秒、字幕・BGM付き。通常の動画プレーヤーで再生できるH.264/AAC MP4とVP9/Opus WebMを用意し、対応形式を自動選択する。ゲーム本編への自動挿入は行わず、専用ページで確認する。
+[「暁の門番」を再生](https://okasinomatioka.github.io/maou-border-inspection/ending-preview/) — 約48秒、字幕・BGM付き。通常の動画プレーヤーで再生できるH.264/AAC MP4とVP9/Opus WebMを用意し、対応形式を自動選択する。ゲーム本編では第8日の夜の生存後に自動再生し、この専用ページは試作確認用として残す。
 
 編集元は `previews/ending-movie/`。`build.mjs` でプレビューを生成し、同ディレクトリをローカルの4174番ポートで配信して `record.mjs` で録画、PyAVの入ったPython環境から `transcode.py 入力.webm dist/ending-preview/ending.mp4` でMP4とシーク可能なWebMへ変換する。公開ページの確認は `node tests/ending-video-browser.mjs`（ローカル検証用サーバーを自動起動）。`VIDEO_PREVIEW_URL` で公開URLも検証できる。

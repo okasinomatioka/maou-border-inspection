@@ -40,6 +40,8 @@ for(let day=2;day<=8;day++){
  await page.locator('[data-action="night"]').first().click();await page.locator('[data-action="end-night"]').click();
  if(day<8){await page.locator('[data-action="next"]').click();await page.locator('[data-action="close"]').last().click();}
 }
+assert.equal(await page.locator('.clear-movie-video').count(),1);
+await page.locator('[data-movie="skip"]').click();
 assert.match(await page.locator('.report h1').innerText(),/魔王様を守り抜いた/);
 await page.screenshot({path:'/tmp/maou-win.png',fullPage:true});
 assert.deepEqual(errors,[]);

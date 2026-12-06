@@ -10,7 +10,7 @@ async function resume(s){
  await page.reload();await page.locator('[data-action="continue"]').click();
 }
 const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('maou-border-v1')));
-async function night(){await page.locator('[data-action="night"]').first().click();await page.locator('[data-action="end-night"]').click();}
+async function night(){await page.locator('[data-action="night"]').first().click();await page.locator('[data-action="end-night"]').click();if(await page.locator('[data-movie="skip"]').count())await page.locator('[data-movie="skip"]').click();}
 try{
  await page.goto('http://127.0.0.1:4173');await resume(newGame(132));
  assert.equal(await page.locator('.decisions button').count(),5);
