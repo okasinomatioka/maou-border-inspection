@@ -9,7 +9,7 @@ try{
  await page.locator('[data-action="sound"]').click();await page.waitForFunction(async()=>(await import('./music.mjs')).gameAudio.status().playing==='title');assert.equal((await status()).context,'running');
  await volume('#bgm-volume',28);await volume('#effects-volume',40);assert.equal((await status()).settings.bgm,.28);assert.equal((await status()).settings.effects,.4);
  await page.locator('[data-action="close"]').last().click();
- await page.locator('[data-action="new"]').click();await page.locator('[data-action="close"]').last().click();assert.equal((await status()).playing,'play');
+ await page.locator('[data-action="new"]').click();await page.locator('[data-movie="skip"]').click();await page.locator('[data-action="close"]').last().click();assert.equal((await status()).playing,'play');
  const start=await page.evaluate(async()=>(await import('./music.mjs')).gameAudio.current.start);
  await page.locator('[data-tool="0"]').click();await page.locator('[data-topic="purpose"]').click();assert.equal(await page.evaluate(async()=>(await import('./music.mjs')).gameAudio.current.start),start);
  await page.locator('[data-action="sound"]').click();await page.locator('#audio-muted').check();assert.equal((await status()).groups,0);assert.equal((await status()).settings.muted,true);

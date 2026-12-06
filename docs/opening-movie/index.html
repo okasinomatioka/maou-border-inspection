@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>門番、着任。｜オープニングムービー試作</title>
+  <link rel="icon" href="../crown.svg" type="image/svg+xml">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#10131d;color:#eee5d3;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.8}
+    main{max-width:1056px;margin:0 auto;padding:38px 20px 50px}.eyebrow{color:#c2a974;letter-spacing:.15em;font-size:12px;margin:0}h1{font-family:"Yu Mincho",serif;font-weight:500;font-size:clamp(26px,5vw,40px);margin:8px 0}p{margin:8px 0 20px;color:#c3bec1}
+    video{display:block;width:100%;aspect-ratio:16/9;background:#070a12;border:1px solid #6b5a3f;border-radius:6px}.actions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:22px}
+    button{font:inherit;background:#d3b577;color:#171923;border:0;border-radius:5px;padding:12px 25px;min-height:48px;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f0cd7f;outline-offset:5px}a{color:#e1c78f;text-underline-offset:4px;font-size:14px}
+    #status{color:#efb6ad;font-size:14px;margin:12px 0}#status:empty{display:none}.back{display:inline-block;margin-top:30px;color:#aca8b0}small{font-size:13px;color:#aca8b0}@media(max-width:520px){main{padding:22px 12px 35px}.actions{gap:14px}button{width:100%}}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">魔王城にも入国審査があるってこと！？</p>
+    <h1>門番、着任。</h1>
+    <p>オープニングムービー試作 · 約20秒 · 字幕・BGM付き</p>
+    <video id="movie" controls playsinline preload="metadata" poster="./poster.png" aria-label="オープニングムービー 門番、着任。">
+      <source src="./opening.mp4" type="video/mp4">
+      <source src="./opening.webm" type="video/webm">
+      <a href="./opening.mp4">動画を直接開く</a>
+    </video>
+    <div class="actions">
+      <button id="play" type="button">▶ ムービーを再生</button>
+      <a href="./opening.mp4">動画を直接開く</a>
+      <a href="./opening.mp4" download="門番、着任。-オープニング試作.mp4">MP4を保存</a>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <a class="back" href="../">ゲームへ戻る</a>
+  </main>
+  <script>
+    const movie=document.getElementById('movie'),play=document.getElementById('play'),status=document.getElementById('status');
+    play.addEventListener('click',async()=>{
+      if(!movie.paused){movie.pause();return;}
+      if(movie.ended)movie.currentTime=0;
+      status.textContent='';
+      try{await movie.play();}catch{status.textContent='再生できない場合は「動画を直接開く」をお試しください。';}
+    });
+    movie.addEventListener('play',()=>{play.textContent='一時停止';});
+    movie.addEventListener('pause',()=>{play.textContent=movie.ended?'▶ もう一度再生':'▶ ムービーを再生';});
+    movie.addEventListener('ended',()=>{play.textContent='▶ もう一度再生';});
+    movie.addEventListener('error',()=>{status.textContent='動画を読み込めませんでした。「動画を直接開く」からお試しください。';});
+  </script>
+</body>
+</html>

@@ -5,7 +5,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1050}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 async function ask(question){await page.locator('#free-question').fill(question);await page.locator('#question-form button[type="submit"]').click();}
 try{
- await page.goto('http://127.0.0.1:4173');await page.locator('[data-action="new"]').click();await page.locator('[data-action="close"]').last().click();
+ await page.goto('http://127.0.0.1:4173');await page.locator('[data-action="new"]').click();await page.locator('[data-movie="skip"]').click();await page.locator('[data-action="close"]').last().click();
  await ask('薬草を持っていますか？');assert.equal(await page.locator('.question-answer strong').innerText(),'はい');assert.equal(await page.locator('.spoken-line').innerText(),'「はい。」');
  await ask('武器を持っていますか？');assert.equal(await page.locator('.question-answer strong').innerText(),'いいえ');
  await page.locator('.question-history summary').click();assert.match(await page.locator('.question-history').innerText(),/薬草を持っていますか/);

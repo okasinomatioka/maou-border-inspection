@@ -10,7 +10,7 @@ const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('maou-border-v
 async function resume(s){await page.evaluate(s=>localStorage.setItem('maou-border-v1',JSON.stringify(s)),s);await page.reload();await page.locator('[data-action="continue"]').click();}
 async function night(){await page.locator('[data-action="night"]').first().click();await page.locator('[data-action="end-night"]').click();if(await page.locator('[data-movie="skip"]').count())await page.locator('[data-movie="skip"]').click();}
 try{
- await page.goto('http://127.0.0.1:4173');await page.locator('[data-action="new"]').click();
+ await page.goto('http://127.0.0.1:4173');await page.locator('[data-action="new"]').click();await page.locator('[data-movie="skip"]').click();
  assert.match(await page.locator('#modal').innerText(),/新しい門番へ/);
  await page.locator('#modal [data-action="daily-event"][data-option="0"]').click();
  assert.equal((await saved()).dailyEvent.choice,0);

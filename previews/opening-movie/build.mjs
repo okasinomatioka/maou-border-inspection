@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const here=new URL('./',import.meta.url),ending=new URL('../ending-movie/',here);
+const art=(await readFile(new URL('../../dist/art.js',here),'utf8')).replaceAll('export function ','function ');
+const music=(await readFile(new URL('../../dist/music.mjs',here),'utf8')).split('const SETTINGS_KEY=')[0].replaceAll('export const ','const ').replaceAll('export function ','function ');
+const existing=await readFile(new URL('movie.js',ending),'utf8');
+const helpers=existing.slice(0,existing.indexOf('const scenes=[')).replace('DURATION=48','DURATION=20');
+const controller=(existing.slice(existing.indexOf('function remember()'),existing.indexOf('async function prepareAudio()'))+existing.slice(existing.indexOf('function startAudio()'))).replaceAll('0:48','0:20').replace("preview:'暁の門番',duration:48","preview:'第一日、開門',duration:20");
+const scenes=await readFile(new URL('scenes.js',here),'utf8');
+const fragment=(await readFile(new URL('preview.fragment.html',ending),'utf8')).replaceAll('48','20').replaceAll('エンディングムービー試作・暁の門番','オープニングムービー・第一日、開門').replace('魔王城の夜明け、城を訪れる魔物たち、魔王の言葉を描く20秒のエンディングムービー','魔王城の夜景、門番への辞令、検問所の開門を描く20秒のオープニングムービー');
+const html=fragment.replace('<!-- MOVIE_SCRIPT -->',`<script>\n(()=>{\n${art}\n${music}\n${helpers}\n${scenes}\n${controller}\n})();\n</script>`);
+await writeFile(new URL('opening-preview.html',here),html);console.log(`Opening source built: ${Buffer.byteLength(html)} bytes, 20 seconds`);

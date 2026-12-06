@@ -8,9 +8,9 @@ if(run('git',['branch','--show-current'],true)!=='main')throw Error('Publish fro
 if(run('git',['diff','--cached','--name-only'],true))throw Error('Existing staged changes found. Commit or unstage them before publishing.');
 run('git',['fetch','origin','main']);
 run('git',['merge-base','--is-ancestor','origin/main','HEAD']);
-run(process.execPath,['--test','tests/engine.test.mjs','tests/dialogue.test.mjs','tests/questions.test.mjs','tests/endings.test.mjs','tests/music.test.mjs','tests/security.test.mjs','tests/events.test.mjs','tests/clear-movie.test.mjs']);
+run(process.execPath,['--test','tests/engine.test.mjs','tests/dialogue.test.mjs','tests/questions.test.mjs','tests/endings.test.mjs','tests/music.test.mjs','tests/security.test.mjs','tests/events.test.mjs','tests/clear-movie.test.mjs','tests/opening-movie.test.mjs']);
 run(process.execPath,['scripts/prepare-pages.mjs']);
-run('git',['add','--','dist','docs','tests','scripts','package.json','README.md','AGENTS.md','.gitignore']);
+run('git',['add','--','dist','docs','tests','scripts','previews','package.json','README.md','AGENTS.md','.gitignore']);
 if(run('git',['diff','--cached','--name-only'],true))run('git',['commit','-m',process.argv[2]||'Update game and GitHub Pages']);
 run('git',['push','origin','main']);
 console.log('Pushed. GitHub Pages deployment is asynchronous; verify its status before reporting publication complete.');

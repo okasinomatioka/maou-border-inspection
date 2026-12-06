@@ -26,6 +26,6 @@ try{
   const state={...completed,phase,troops,history:[...completed.history,...history]};delete state.ending;
   await page.evaluate(s=>localStorage.setItem('maou-border-v1',JSON.stringify(s)),state);await page.reload();await page.locator('[data-action="continue"]').click();await page.locator('[data-action="ending"]').click();assert.equal(await page.locator('.ending-frame h1').innerText(),title);await page.locator('[data-action="ending-skip"]').click();
  }
- await page.locator('[data-action="restart"]').click();await page.locator('[data-action="close"]').last().click();assert.equal(await page.locator('.visitor-area').count(),1);
+ await page.locator('[data-action="restart"]').click();await page.locator('[data-movie="skip"]').click();await page.locator('[data-action="close"]').last().click();assert.equal(await page.locator('.visitor-area').count(),1);
  assert.deepEqual(errors,[]);console.log('PASS: day-eight transition, six endings, story navigation, skip, replay, old saves, resume, restart, mobile, no browser errors.');
 }finally{await browser.close();}

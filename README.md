@@ -74,6 +74,7 @@ node --test tests/music.test.mjs
 node --test tests/security.test.mjs
 node --test tests/events.test.mjs
 node --test tests/clear-movie.test.mjs
+node --test tests/opening-movie.test.mjs
 ```
 
 `dist/engine.mjs` にルールとステージ生成、`app.js` にUI、`art.js` にアニメーション立ち絵と城のSVGを収録。画像はすべて同梱のベクター描画。日本語Webフォントを取得できない場合は端末の明朝・ゴシックにフォールバック。
@@ -86,4 +87,11 @@ node --test tests/clear-movie.test.mjs
 
 [「暁の門番」を再生](https://okasinomatioka.github.io/maou-border-inspection/ending-preview/) — 約48秒、字幕・BGM付き。通常の動画プレーヤーで再生できるH.264/AAC MP4とVP9/Opus WebMを用意し、対応形式を自動選択する。ゲーム本編では第8日の夜の生存後に自動再生し、この専用ページは試作確認用として残す。
 
-編集元は `previews/ending-movie/`。`build.mjs` でプレビューを生成し、同ディレクトリをローカルの4174番ポートで配信して `record.mjs` で録画、PyAVの入ったPython環境から `transcode.py 入力.webm dist/ending-preview/ending.mp4` でMP4とシーク可能なWebMへ変換する。公開ページの確認は `node tests/ending-video-browser.mjs`（ローカル検証用サーバーを自動起動）。`VIDEO_PREVIEW_URL` で公開URLも検証できる。
+編集元は `previews/ending-movie/`。`build.mjs` でプレビューを生成し、`record.mjs` で録画、PyAVの入ったPython環境から `transcode.py 入力.webm dist/ending-preview/ending.mp4` でMP4とシーク可能なWebMへ変換する。公開ページの確認は `node tests/ending-video-browser.mjs`（ローカル検証用サーバーを自動起動）。`VIDEO_PREVIEW_URL` で公開URLも検証できる。
+
+
+## オープニングムービー
+
+[「門番、着任。」を再生](https://okasinomatioka.github.io/maou-border-inspection/opening-movie/) — 約20秒、字幕・BGM付き。夜の魔王城、任命状、開門、タイトルを描く。新しい任務を開始したときに自動再生し、終了またはスキップで第1日の通達へ進む。途中でタイトルへ戻った場合は続きから再生。既存のプレイ途中の記録には割り込まない。
+
+編集元は `previews/opening-movie/scenes.js`。`node previews/opening-movie/build.mjs` で生成後、`node previews/ending-movie/record.mjs /tmp/maou-opening-render.webm previews/opening-movie/opening-preview.html 20 previews/opening-movie/stills` で録画し、`transcode.py /tmp/maou-opening-render.webm dist/opening-movie/opening.mp4` で変換。`stills/poster.png` を公開ディレクトリへコピーする。ブラウザ検証は `node tests/opening-movie-browser.mjs`、公開先検証時は `GAME_TEST_URL` を指定。

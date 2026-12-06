@@ -6,7 +6,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1050}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
  await page.goto('http://127.0.0.1:4173');
- await page.locator('[data-action="new"]').click();await page.locator('[data-action="close"]').last().click();
+ await page.locator('[data-action="new"]').click();await page.locator('[data-movie="skip"]').click();await page.locator('[data-action="close"]').last().click();
  const greeting=await page.locator('.spoken-line').innerText();
  await page.locator('[data-action="talk"][data-topic="purpose"]').click();
  assert.notEqual(await page.locator('.spoken-line').innerText(),greeting);

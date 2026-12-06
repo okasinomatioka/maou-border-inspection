@@ -8,7 +8,7 @@ await page.addInitScript(()=>{Date.now=()=>308;});
 const response=await page.goto('http://127.0.0.1:4173');
 assert.equal(response.status(),200);
 await page.screenshot({path:'/tmp/maou-title.png',fullPage:true});
-await page.locator('[data-action="new"]').click();await page.locator('[data-action="close"]').last().click();
+await page.locator('[data-action="new"]').click();await page.locator('[data-movie="skip"]').click();await page.locator('[data-action="close"]').last().click();
 await page.screenshot({path:'/tmp/maou-game.png',fullPage:true});
 await page.locator('[data-action="inspect"][data-tool="0"]').click();
 assert.match(await page.locator('.inspection-note').innerText(),/基本書類は有効/);
